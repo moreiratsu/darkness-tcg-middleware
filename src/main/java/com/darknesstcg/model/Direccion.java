@@ -1,23 +1,23 @@
 package com.darknesstcg.model;
 
 public class Direccion extends AbstractValueObject{
-    private int idDireccion;
-    private int idUsuario;
-    private int idLocalidad;
+    private Long idDireccion;
+    private Long idUsuario;
+    private Long idLocalidad;
     private String calleNumero;
     private String pisoPuerta;
     private boolean esPrincipal;
 
     public Direccion() {}
 
-    public int getIdDireccion() { return idDireccion; }
-    public void setIdDireccion(int idDireccion) { this.idDireccion = idDireccion; }
+    public Long getIdDireccion() { return idDireccion; }
+    public void setIdDireccion(Long idDireccion) { this.idDireccion = idDireccion; }
 
-    public int getIdUsuario() { return idUsuario; }
-    public void setIdUsuario(int idUsuario) { this.idUsuario = idUsuario; }
+    public Long getIdUsuario() { return idUsuario; }
+    public void setIdUsuario(Long idUsuario) { this.idUsuario = idUsuario; }
 
-    public int getIdLocalidad() { return idLocalidad; }
-    public void setIdLocalidad(int idLocalidad) { this.idLocalidad = idLocalidad; }
+    public Long getIdLocalidad() { return idLocalidad; }
+    public void setIdLocalidad(Long idLocalidad) { this.idLocalidad = idLocalidad; }
 
     public String getCalleNumero() { return calleNumero; }
     public void setCalleNumero(String calleNumero) { this.calleNumero = calleNumero; }

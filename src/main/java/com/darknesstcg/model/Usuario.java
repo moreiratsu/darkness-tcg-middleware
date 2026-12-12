@@ -5,9 +5,9 @@ import java.time.LocalDateTime;
 
 public class Usuario extends AbstractValueObject{
 
-    private int idUsuario;
-    private int idRol;
-    private int idGenero;
+    private Long idUsuario;
+    private Long idRol;
+    private Long idGenero;
     private String nombre;
     private String apellidos;
     private String email;
@@ -21,27 +21,27 @@ public class Usuario extends AbstractValueObject{
 
     // --- GETTERS Y SETTERS ---
 
-    public int getIdUsuario() {
+    public Long getIdUsuario() {
         return idUsuario;
     }
 
-    public void setIdUsuario(int idUsuario) {
+    public void setIdUsuario(Long idUsuario) {
         this.idUsuario = idUsuario;
     }
 
-    public int getIdRol() {
+    public Long getIdRol() {
         return idRol;
     }
 
-    public void setIdRol(int idRol) {
+    public void setIdRol(Long idRol) {
         this.idRol = idRol;
     }
 
-    public int getIdGenero() {
+    public Long getIdGenero() {
         return idGenero;
     }
 
-    public void setIdGenero(int idGenero) {
+    public void setIdGenero(Long idGenero) {
         this.idGenero = idGenero;
     }
 

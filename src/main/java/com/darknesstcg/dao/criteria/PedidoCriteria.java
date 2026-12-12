@@ -6,47 +6,44 @@ import java.time.LocalDateTime;
 
 public class PedidoCriteria extends AbstractValueObject {
 
-    private Integer idUsuario;       // Para ver los pedidos de un cliente concreto
-    private Integer idEstado;        // 'PENDIENTE', 'ENVIADO', 'CANCELADO'
-    private Integer idMetodoPago;    // 'Tarjeta', 'PayPal', 'Bizum'
+    public static final String ORDER_BY_DATE_DESC = "fecha_desc";
+    public static final String ORDER_BY_TOTAL_DESC = "total_desc";
+
+    private Long idUsuario;       // Para ver los pedidos de un cliente concreto
+    private Long idEstado;        // 'PENDIENTE', 'ENVIADO', 'CANCELADO'
+    private Long idMetodoPago;    // 'Tarjeta', 'PayPal', 'Bizum'
     private LocalDateTime fechaDesde;
     private LocalDateTime fechaHasta;
     private BigDecimal totalMinimo;
     private BigDecimal totalMaximo;
 
-    private String orden;            // "fecha_desc", "total_desc"
-    private int pagina = 1;
-    private int limite = 10;
+    private String orden = ORDER_BY_DATE_DESC;
 
     public PedidoCriteria() {}
 
-    public int getOffset() {
-        return (pagina - 1) * limite;
-    }
-
     // --- GETTERS Y SETTERS ---
 
-    public Integer getIdUsuario() {
+    public Long getIdUsuario() {
         return idUsuario;
     }
 
-    public void setIdUsuario(Integer idUsuario) {
+    public void setIdUsuario(Long idUsuario) {
         this.idUsuario = idUsuario;
     }
 
-    public Integer getIdEstado() {
+    public Long getIdEstado() {
         return idEstado;
     }
 
-    public void setIdEstado(Integer idEstado) {
+    public void setIdEstado(Long idEstado) {
         this.idEstado = idEstado;
     }
 
-    public Integer getIdMetodoPago() {
+    public Long getIdMetodoPago() {
         return idMetodoPago;
     }
 
-    public void setIdMetodoPago(Integer idMetodoPago) {
+    public void setIdMetodoPago(Long idMetodoPago) {
         this.idMetodoPago = idMetodoPago;
     }
 
@@ -87,22 +84,12 @@ public class PedidoCriteria extends AbstractValueObject {
     }
 
     public void setOrden(String orden) {
-        this.orden = orden;
-    }
-
-    public int getPagina() {
-        return pagina;
-    }
-
-    public void setPagina(int pagina) {
-        if (pagina > 0) this.pagina = pagina;
-    }
-
-    public int getLimite() {
-        return limite;
-    }
-
-    public void setLimite(int limite) {
-        if (limite > 0) this.limite = limite;
+        if (orden == null) {
+            this.orden = ORDER_BY_DATE_DESC;
+        } else if (ORDER_BY_DATE_DESC.equals(orden) || ORDER_BY_TOTAL_DESC.equals(orden)) {
+            this.orden = orden;
+        } else {
+            throw new IllegalArgumentException("La opción de ordenación no es válida.");
+        }
     }
 }

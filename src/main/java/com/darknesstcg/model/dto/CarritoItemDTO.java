@@ -6,11 +6,10 @@ import com.darknesstcg.model.AbstractValueObject;
 
 public class CarritoItemDTO extends AbstractValueObject{
 
-    private int idCarrito;
-    private int idProducto;
+    private Long idCarrito;
+    private Long idProducto;
     private String nombreProducto;   // Traducido
     private String juego;            // 'Pokémon TCG', 'One Piece', etc.
-    private String imagenUrl;
     private BigDecimal precioUnitario;
     private int cantidad;
     private int stockDisponible;
@@ -18,31 +17,22 @@ public class CarritoItemDTO extends AbstractValueObject{
     // Único constructor vacío
     public CarritoItemDTO() {}
 
-    /**
-     * Calcula automáticamente el subtotal de esta línea (precioUnitario * cantidad).
-     */
-    public BigDecimal getSubtotal() {
-        if (precioUnitario != null && cantidad > 0) {
-            return precioUnitario.multiply(BigDecimal.valueOf(cantidad));
-        }
-        return BigDecimal.ZERO;
-    }
 
     // --- GETTERS Y SETTERS ---
 
-    public int getIdCarrito() {
+    public Long getIdCarrito() {
         return idCarrito;
     }
 
-    public void setIdCarrito(int idCarrito) {
+    public void setIdCarrito(Long idCarrito) {
         this.idCarrito = idCarrito;
     }
 
-    public int getIdProducto() {
+    public Long getIdProducto() {
         return idProducto;
     }
 
-    public void setIdProducto(int idProducto) {
+    public void setIdProducto(Long idProducto) {
         this.idProducto = idProducto;
     }
 
@@ -60,14 +50,6 @@ public class CarritoItemDTO extends AbstractValueObject{
 
     public void setJuego(String juego) {
         this.juego = juego;
-    }
-
-    public String getImagenUrl() {
-        return imagenUrl;
-    }
-
-    public void setImagenUrl(String imagenUrl) {
-        this.imagenUrl = imagenUrl;
     }
 
     public BigDecimal getPrecioUnitario() {

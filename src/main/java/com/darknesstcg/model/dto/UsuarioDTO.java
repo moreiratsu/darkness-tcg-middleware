@@ -6,7 +6,7 @@ import com.darknesstcg.model.AbstractValueObject;
 
 public class UsuarioDTO extends AbstractValueObject{
 
-    private int idUsuario;
+    private Long idUsuario;
     private String nombre;
     private String apellidos;
     private String email;
@@ -21,11 +21,11 @@ public class UsuarioDTO extends AbstractValueObject{
 
     // --- GETTERS Y SETTERS ---
 
-    public int getIdUsuario() {
+    public Long getIdUsuario() {
         return idUsuario;
     }
 
-    public void setIdUsuario(int idUsuario) {
+    public void setIdUsuario(Long idUsuario) {
         this.idUsuario = idUsuario;
     }
 

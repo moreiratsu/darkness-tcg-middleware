@@ -1,14 +1,14 @@
 package com.darknesstcg.model;
 
 public class Idioma extends AbstractValueObject{
-    private int idIdioma;
+    private Long idIdioma;
     private String codigo;
     private String nombre;
 
     public Idioma() {}
 
-    public int getIdIdioma() { return idIdioma; }
-    public void setIdIdioma(int idIdioma) { this.idIdioma = idIdioma; }
+    public Long getIdIdioma() { return idIdioma; }
+    public void setIdIdioma(Long idIdioma) { this.idIdioma = idIdioma; }
 
     public String getCodigo() { return codigo; }
     public void setCodigo(String codigo) { this.codigo = codigo; }

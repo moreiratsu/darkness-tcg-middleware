@@ -4,14 +4,13 @@ import java.math.BigDecimal;
 
 public class Producto extends AbstractValueObject{
 
-    private int idProducto;
-    private int idCategoria;
-    private int idTipo;
-    private Integer idExpansion; // Integer permite null si es un accesorio
-    private Integer idRareza;    // Integer permite null
+    private Long idProducto;
+    private Long idCategoria;
+    private Long idTipo;
+    private Long idExpansion; // Nullable for accessories
+    private Long idRareza;    // Nullable
     private BigDecimal precio;
     private int stock;
-    private String imagenUrl;
     private String juego;        // 'Pokémon TCG', 'One Piece Card Game', etc.
     private String estadoConservacion; // 'Near Mint', 'Gem Mint', 'Sealed'
 
@@ -20,43 +19,43 @@ public class Producto extends AbstractValueObject{
 
     // --- GETTERS Y SETTERS ---
 
-    public int getIdProducto() {
+    public Long getIdProducto() {
         return idProducto;
     }
 
-    public void setIdProducto(int idProducto) {
+    public void setIdProducto(Long idProducto) {
         this.idProducto = idProducto;
     }
 
-    public int getIdCategoria() {
+    public Long getIdCategoria() {
         return idCategoria;
     }
 
-    public void setIdCategoria(int idCategoria) {
+    public void setIdCategoria(Long idCategoria) {
         this.idCategoria = idCategoria;
     }
 
-    public int getIdTipo() {
+    public Long getIdTipo() {
         return idTipo;
     }
 
-    public void setIdTipo(int idTipo) {
+    public void setIdTipo(Long idTipo) {
         this.idTipo = idTipo;
     }
 
-    public Integer getIdExpansion() {
+    public Long getIdExpansion() {
         return idExpansion;
     }
 
-    public void setIdExpansion(Integer idExpansion) {
+    public void setIdExpansion(Long idExpansion) {
         this.idExpansion = idExpansion;
     }
 
-    public Integer getIdRareza() {
+    public Long getIdRareza() {
         return idRareza;
     }
 
-    public void setIdRareza(Integer idRareza) {
+    public void setIdRareza(Long idRareza) {
         this.idRareza = idRareza;
     }
 
@@ -74,14 +73,6 @@ public class Producto extends AbstractValueObject{
 
     public void setStock(int stock) {
         this.stock = stock;
-    }
-
-    public String getImagenUrl() {
-        return imagenUrl;
-    }
-
-    public void setImagenUrl(String imagenUrl) {
-        this.imagenUrl = imagenUrl;
     }
 
     public String getJuego() {

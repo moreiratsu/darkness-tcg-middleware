@@ -6,7 +6,7 @@ import com.darknesstcg.model.AbstractValueObject;
 
 public class ProductoCatalogoDTO extends AbstractValueObject{
 
-    private int idProducto;
+    private Long idProducto;
     private String nombre;            // De traduccion_producto
     private String descripcion;       // De traduccion_producto
     private String juego;             // 'Pokémon TCG', 'One Piece Card Game', etc.
@@ -15,7 +15,6 @@ public class ProductoCatalogoDTO extends AbstractValueObject{
     private String nombreRareza;      // De rareza
     private BigDecimal precio;
     private int stock;
-    private String imagenUrl;
     private String estadoConservacion; // "Near Mint", "Gem Mint", "Sealed"
 
     // Único constructor vacío
@@ -23,11 +22,11 @@ public class ProductoCatalogoDTO extends AbstractValueObject{
 
     // --- GETTERS Y SETTERS ---
 
-    public int getIdProducto() {
+    public Long getIdProducto() {
         return idProducto;
     }
 
-    public void setIdProducto(int idProducto) {
+    public void setIdProducto(Long idProducto) {
         this.idProducto = idProducto;
     }
 
@@ -93,14 +92,6 @@ public class ProductoCatalogoDTO extends AbstractValueObject{
 
     public void setStock(int stock) {
         this.stock = stock;
-    }
-
-    public String getImagenUrl() {
-        return imagenUrl;
-    }
-
-    public void setImagenUrl(String imagenUrl) {
-        this.imagenUrl = imagenUrl;
     }
 
     public String getEstadoConservacion() {

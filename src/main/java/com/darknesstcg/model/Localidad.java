@@ -1,19 +1,19 @@
 package com.darknesstcg.model;
 
 public class Localidad extends AbstractValueObject{
-    private int idLocalidad;
-    private int idProvincia;
+    private Long idLocalidad;
+    private Long idProvincia;
     private int codMunicipio;
     private int dc;
     private String nombre;
 
     public Localidad() {}
 
-    public int getIdLocalidad() { return idLocalidad; }
-    public void setIdLocalidad(int idLocalidad) { this.idLocalidad = idLocalidad; }
+    public Long getIdLocalidad() { return idLocalidad; }
+    public void setIdLocalidad(Long idLocalidad) { this.idLocalidad = idLocalidad; }
 
-    public int getIdProvincia() { return idProvincia; }
-    public void setIdProvincia(int idProvincia) { this.idProvincia = idProvincia; }
+    public Long getIdProvincia() { return idProvincia; }
+    public void setIdProvincia(Long idProvincia) { this.idProvincia = idProvincia; }
 
     public int getCodMunicipio() { return codMunicipio; }
     public void setCodMunicipio(int codMunicipio) { this.codMunicipio = codMunicipio; }

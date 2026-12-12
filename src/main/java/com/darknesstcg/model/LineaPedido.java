@@ -3,22 +3,22 @@ package com.darknesstcg.model;
 import java.math.BigDecimal;
 
 public class LineaPedido extends AbstractValueObject{
-    private int idLinea;
-    private int idPedido;
-    private int idProducto;
+    private Long idLinea;
+    private Long idPedido;
+    private Long idProducto;
     private int cantidad;
     private BigDecimal precioUnitario;
 
     public LineaPedido() {}
 
-    public int getIdLinea() { return idLinea; }
-    public void setIdLinea(int idLinea) { this.idLinea = idLinea; }
+    public Long getIdLinea() { return idLinea; }
+    public void setIdLinea(Long idLinea) { this.idLinea = idLinea; }
 
-    public int getIdPedido() { return idPedido; }
-    public void setIdPedido(int idPedido) { this.idPedido = idPedido; }
+    public Long getIdPedido() { return idPedido; }
+    public void setIdPedido(Long idPedido) { this.idPedido = idPedido; }
 
-    public int getIdProducto() { return idProducto; }
-    public void setIdProducto(int idProducto) { this.idProducto = idProducto; }
+    public Long getIdProducto() { return idProducto; }
+    public void setIdProducto(Long idProducto) { this.idProducto = idProducto; }
 
     public int getCantidad() { return cantidad; }
     public void setCantidad(int cantidad) { this.cantidad = cantidad; }

@@ -3,59 +3,49 @@ package com.darknesstcg.dao.criteria;
 import com.darknesstcg.model.AbstractValueObject;
 
 public class ResenaCriteria extends AbstractValueObject {
+	
+	private final String ORDER_BY_NEWEST = "resena.fecha_resena DESC";
+	private final String ORDER_BY_HIGHEST_RATED = "resena.puntuacion DESC";
+	
+    private Long idProducto;  // Reseñas de una carta concreta
+    private Long idUsuario;   // Reseñas escritas por un usuario
 
-    private Integer idProducto;  // Reseñas de una carta concreta
-    private Integer idUsuario;   // Reseñas escritas por un usuario
-    private Integer puntuacion;  // Filtrar por 5 estrellas, 1 estrella, etc.
-
-    private int pagina = 1;
-    private int limite = 5;
-
+    private String orderBy = ORDER_BY_NEWEST;
+    
     public ResenaCriteria() {}
 
-    public int getOffset() {
-        return (pagina - 1) * limite;
-    }
 
     // --- GETTERS Y SETTERS ---
 
-    public Integer getIdProducto() {
+    public Long getIdProducto() {
         return idProducto;
     }
 
-    public void setIdProducto(Integer idProducto) {
+    public void setIdProducto(Long idProducto) {
         this.idProducto = idProducto;
     }
 
-    public Integer getIdUsuario() {
+    public Long getIdUsuario() {
         return idUsuario;
     }
 
-    public void setIdUsuario(Integer idUsuario) {
+    public void setIdUsuario(Long idUsuario) {
         this.idUsuario = idUsuario;
     }
 
-    public Integer getPuntuacion() {
-        return puntuacion;
-    }
 
-    public void setPuntuacion(Integer puntuacion) {
-        this.puntuacion = puntuacion;
-    }
+	public String getORDER_BY_HIGHEST_RATED() {
+		return ORDER_BY_HIGHEST_RATED;
+	}
 
-    public int getPagina() {
-        return pagina;
-    }
 
-    public void setPagina(int pagina) {
-        if (pagina > 0) this.pagina = pagina;
-    }
+	public String getOrderBy() {
+		return orderBy;
+	}
 
-    public int getLimite() {
-        return limite;
-    }
 
-    public void setLimite(int limite) {
-        if (limite > 0) this.limite = limite;
-    }
+	public void setOrderBy(String orderBy) {
+		this.orderBy = orderBy;
+	}
+
 }

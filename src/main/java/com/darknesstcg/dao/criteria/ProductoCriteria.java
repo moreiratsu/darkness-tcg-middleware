@@ -5,27 +5,25 @@ import java.math.BigDecimal;
 
 public class ProductoCriteria extends AbstractValueObject {
 
+    public static final String ORDER_BY_PRICE_ASC = "precio_asc";
+    public static final String ORDER_BY_PRICE_DESC = "precio_desc";
+    public static final String ORDER_BY_NAME_ASC = "nombre_asc";
+    public static final String ORDER_BY_NEWEST = "recientes";
+
     private String juego;              // 'Pokémon TCG', 'One Piece Card Game', etc.
-    private Integer idCategoria;
-    private Integer idTipo;
-    private Integer idExpansion;
-    private Integer idRareza;
+    private Long idCategoria;
+    private Long idTipo;
+    private Long idExpansion;
+    private Long idRareza;
     private BigDecimal precioMin;
     private BigDecimal precioMax;
-    private String textoBusqueda;      // Búsqueda por nombre de carta / descripción
+    private String nombre;      
     private String estadoConservacion;  // 'Near Mint', 'Sealed', etc.
     private Boolean soloEnStock;       // Si es true, ignora productos con stock = 0
 
-    // Parámetros de ordenación y paginación
-    private String orden;              // "precio_asc", "precio_desc", "nombre_asc", "recientes"
-    private int pagina = 1;
-    private int limite = 12;
+    private String orden = ORDER_BY_NEWEST;
 
     public ProductoCriteria() {}
-
-    public int getOffset() {
-        return (pagina - 1) * limite;
-    }
 
     // --- GETTERS Y SETTERS ---
 
@@ -37,35 +35,35 @@ public class ProductoCriteria extends AbstractValueObject {
         this.juego = juego;
     }
 
-    public Integer getIdCategoria() {
+    public Long getIdCategoria() {
         return idCategoria;
     }
 
-    public void setIdCategoria(Integer idCategoria) {
+    public void setIdCategoria(Long idCategoria) {
         this.idCategoria = idCategoria;
     }
 
-    public Integer getIdTipo() {
+    public Long getIdTipo() {
         return idTipo;
     }
 
-    public void setIdTipo(Integer idTipo) {
+    public void setIdTipo(Long idTipo) {
         this.idTipo = idTipo;
     }
 
-    public Integer getIdExpansion() {
+    public Long getIdExpansion() {
         return idExpansion;
     }
 
-    public void setIdExpansion(Integer idExpansion) {
+    public void setIdExpansion(Long idExpansion) {
         this.idExpansion = idExpansion;
     }
 
-    public Integer getIdRareza() {
+    public Long getIdRareza() {
         return idRareza;
     }
 
-    public void setIdRareza(Integer idRareza) {
+    public void setIdRareza(Long idRareza) {
         this.idRareza = idRareza;
     }
 
@@ -83,14 +81,6 @@ public class ProductoCriteria extends AbstractValueObject {
 
     public void setPrecioMax(BigDecimal precioMax) {
         this.precioMax = precioMax;
-    }
-
-    public String getTextoBusqueda() {
-        return textoBusqueda;
-    }
-
-    public void setTextoBusqueda(String textoBusqueda) {
-        this.textoBusqueda = textoBusqueda;
     }
 
     public String getEstadoConservacion() {
@@ -114,22 +104,21 @@ public class ProductoCriteria extends AbstractValueObject {
     }
 
     public void setOrden(String orden) {
-        this.orden = orden;
+        if (orden == null) {
+            this.orden = ORDER_BY_NEWEST;
+        } else if (ORDER_BY_PRICE_ASC.equals(orden) || ORDER_BY_PRICE_DESC.equals(orden)
+                || ORDER_BY_NAME_ASC.equals(orden) || ORDER_BY_NEWEST.equals(orden)) {
+            this.orden = orden;
+        } else {
+            throw new IllegalArgumentException("La opción de ordenación no es válida.");
+        }
     }
 
-    public int getPagina() {
-        return pagina;
-    }
+	public String getNombre() {
+		return nombre;
+	}
 
-    public void setPagina(int pagina) {
-        if (pagina > 0) this.pagina = pagina;
-    }
-
-    public int getLimite() {
-        return limite;
-    }
-
-    public void setLimite(int limite) {
-        if (limite > 0) this.limite = limite;
-    }
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
 }

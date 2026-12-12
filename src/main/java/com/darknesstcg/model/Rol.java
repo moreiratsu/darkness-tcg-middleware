@@ -1,14 +1,14 @@
 package com.darknesstcg.model;
 
 public class Rol extends AbstractValueObject{
-    private int idRol;
+    private Long idRol;
     private String nombre;
     private String descripcion;
 
     public Rol() {}
 
-    public int getIdRol() { return idRol; }
-    public void setIdRol(int idRol) { this.idRol = idRol; }
+    public Long getIdRol() { return idRol; }
+    public void setIdRol(Long idRol) { this.idRol = idRol; }
 
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }

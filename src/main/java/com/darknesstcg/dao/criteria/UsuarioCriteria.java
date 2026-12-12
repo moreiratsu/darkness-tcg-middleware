@@ -5,44 +5,38 @@ import java.time.LocalDate;
 
 public class UsuarioCriteria extends AbstractValueObject {
 
-    private String textoBusqueda; // Busca por nombre, apellidos o email
-    private Integer idRol;        // Filtrar por 'ADMIN' o 'CLIENTE'
-    private Integer idGenero;
+	public final String ORDER_BY_ID = " usuario.id_usuario ";
+	public final String ORDER_BY_NAME = " usuario.nombre ";
+	public final String ORDER_BY_REGISTER_DATE = "usuario.fecha_registro";
+	
+    private String nombre; 
+    private String email;
+    private String apellidos;
+    private Long idRol;        // Filtrar por 'ADMIN' o 'CLIENTE'
+    private Long idGenero;
     private LocalDate fechaRegistroDesde;
     private LocalDate fechaRegistroHasta;
 
-    private int pagina = 1;
-    private int limite = 10;
-
+    private String orderBy = ORDER_BY_REGISTER_DATE;
+    private boolean ascending = true;
+    
     public UsuarioCriteria() {}
-
-    public int getOffset() {
-        return (pagina - 1) * limite;
-    }
 
     // --- GETTERS Y SETTERS ---
 
-    public String getTextoBusqueda() {
-        return textoBusqueda;
-    }
-
-    public void setTextoBusqueda(String textoBusqueda) {
-        this.textoBusqueda = textoBusqueda;
-    }
-
-    public Integer getIdRol() {
+    public Long getIdRol() {
         return idRol;
     }
 
-    public void setIdRol(Integer idRol) {
+    public void setIdRol(Long idRol) {
         this.idRol = idRol;
     }
 
-    public Integer getIdGenero() {
+    public Long getIdGenero() {
         return idGenero;
     }
 
-    public void setIdGenero(Integer idGenero) {
+    public void setIdGenero(Long idGenero) {
         this.idGenero = idGenero;
     }
 
@@ -62,19 +56,43 @@ public class UsuarioCriteria extends AbstractValueObject {
         this.fechaRegistroHasta = fechaRegistroHasta;
     }
 
-    public int getPagina() {
-        return pagina;
-    }
+	public String getNombre() {
+		return nombre;
+	}
 
-    public void setPagina(int pagina) {
-        if (pagina > 0) this.pagina = pagina;
-    }
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
 
-    public int getLimite() {
-        return limite;
-    }
+	public String getEmail() {
+		return email;
+	}
 
-    public void setLimite(int limite) {
-        if (limite > 0) this.limite = limite;
-    }
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	public String getApellidos() {
+		return apellidos;
+	}
+
+	public void setApellidos(String apellidos) {
+		this.apellidos = apellidos;
+	}
+
+	public String getOrderBy() {
+		return orderBy;
+	}
+
+	public void setOrderBy(String orderBy) {
+		this.orderBy = orderBy;
+	}
+
+	public boolean isAscending() {
+		return ascending;
+	}
+
+	public void setAscending(boolean ascending) {
+		this.ascending = ascending;
+	}
 }

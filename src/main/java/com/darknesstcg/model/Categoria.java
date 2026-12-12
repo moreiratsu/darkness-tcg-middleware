@@ -2,7 +2,7 @@ package com.darknesstcg.model;
 
 public class Categoria extends AbstractValueObject{
 
-    private int idCategoria;
+    private Long idCategoria;
     private String nombre;
     private String descripcion;
 
@@ -11,11 +11,11 @@ public class Categoria extends AbstractValueObject{
 
     // --- GETTERS Y SETTERS ---
 
-    public int getIdCategoria() {
+    public Long getIdCategoria() {
         return idCategoria;
     }
 
-    public void setIdCategoria(int idCategoria) {
+    public void setIdCategoria(Long idCategoria) {
         this.idCategoria = idCategoria;
     }
 

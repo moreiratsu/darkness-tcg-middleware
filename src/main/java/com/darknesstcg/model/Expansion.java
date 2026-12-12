@@ -1,14 +1,14 @@
 package com.darknesstcg.model;
 
 public class Expansion extends AbstractValueObject{
-    private int idExpansion;
+    private Long idExpansion;
     private String nombre;
     private String codigoSet;
 
     public Expansion() {}
 
-    public int getIdExpansion() { return idExpansion; }
-    public void setIdExpansion(int idExpansion) { this.idExpansion = idExpansion; }
+    public Long getIdExpansion() { return idExpansion; }
+    public void setIdExpansion(Long idExpansion) { this.idExpansion = idExpansion; }
 
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
