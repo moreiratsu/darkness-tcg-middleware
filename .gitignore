@@ -1,0 +1,12 @@
+# Archivos generados por Maven al compilar
+target/
+
+# Configuración local de Eclipse
+.settings/
+.classpath
+.project
+
+# Variables de entorno locales
+.env
+.env.*
+!.env.example
